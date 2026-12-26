@@ -1,0 +1,9 @@
+{
+  "name": "dependabot-anywhere-fixture-vulnerable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pins a dependency with a published security advisory on purpose",
+  "dependencies": {
+    "minimist": "1.2.5"
+  }
+}

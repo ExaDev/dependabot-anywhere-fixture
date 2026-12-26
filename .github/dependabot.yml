@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # GitHub's own Dependabot reads this file too, so its pull request is here to compare with the workflow's.
+  # /vulnerable is left out: it is there for security updates, which need no entry.
+  - package-ecosystem: npm
+    directory: /app
+    schedule:
+      interval: weekly

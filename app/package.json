@@ -1,0 +1,9 @@
+{
+  "name": "dependabot-anywhere-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pins an outdated dependency on purpose",
+  "dependencies": {
+    "is-odd": "2.0.0"
+  }
+}

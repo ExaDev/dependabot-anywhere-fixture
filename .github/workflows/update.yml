@@ -1,0 +1,36 @@
+name: Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref-note:
+        description: Shown in the run's name
+        type: string
+        default: manual
+
+run-name: Update (${{ inputs.ref-note }})
+
+permissions: {}
+
+jobs:
+  # The same updates on each architecture, under separate prefixes so that neither sees the other's pull requests.
+  update:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: x64
+            runs-on: ubuntu-24.04
+          - architecture: arm64
+            runs-on: ubuntu-24.04-arm
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      vulnerability-alerts: read
+    uses: ExaDev/dependabot-anywhere/.github/workflows/update.yml@feat/updates
+    with:
+      app-id: "6406252"
+      environment: dependabot-anywhere
+      runs-on: ${{ matrix.runs-on }}
+      branch-prefix: dependabot-anywhere-${{ matrix.architecture }}
