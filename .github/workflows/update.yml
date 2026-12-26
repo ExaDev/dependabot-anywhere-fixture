@@ -14,23 +14,27 @@ permissions: {}
 
 jobs:
   # The same updates on each architecture, under separate prefixes so that neither sees the other's pull requests.
-  update:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - architecture: x64
-            runs-on: ubuntu-24.04
-          - architecture: arm64
-            runs-on: ubuntu-24.04-arm
-    permissions:
+  x64:
+    permissions: &permissions
       actions: read
       contents: read
       pull-requests: read
       vulnerability-alerts: read
     uses: ExaDev/dependabot-anywhere/.github/workflows/update.yml@feat/updates
     with:
-      app-id: "6406252"
+      client-id: Iv23lidXDl0btrmYJ4U7
       environment: dependabot-anywhere
-      runs-on: ${{ matrix.runs-on }}
-      branch-prefix: dependabot-anywhere-${{ matrix.architecture }}
+      runs-on: ubuntu-24.04
+      branch-prefix: dependabot-anywhere-x64
+    secrets:
+      DEPENDABOT_ANYWHERE_PRIVATE_KEY: ${{ secrets.DEPENDABOT_ANYWHERE_PRIVATE_KEY }}
+
+  arm64:
+    permissions: *permissions
+    uses: ExaDev/dependabot-anywhere/.github/workflows/update.yml@feat/updates
+    with:
+      client-id: Iv23lidXDl0btrmYJ4U7
+      environment: dependabot-anywhere
+      runs-on: ubuntu-24.04-arm
+      branch-prefix: dependabot-anywhere-arm64
+    secrets: inherit
