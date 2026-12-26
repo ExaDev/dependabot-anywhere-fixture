@@ -4,6 +4,6 @@
   "private": true,
   "description": "Pins a dependency with a published security advisory on purpose",
   "dependencies": {
-    "minimist": "1.2.5"
+    "minimist": "1.2.6"
   }
 }

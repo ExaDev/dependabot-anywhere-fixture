@@ -2,7 +2,7 @@
   "name": "dependabot-anywhere-fixture",
   "version": "1.0.0",
   "private": true,
-  "description": "Pins an outdated dependency on purpose",
+  "description": "Pins an outdated dependency on purpose, so that every run has an update to propose",
   "dependencies": {
     "is-odd": "2.0.0"
   }
