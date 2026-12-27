@@ -36,5 +36,7 @@ jobs:
       client-id: Iv23lidXDl0btrmYJ4U7
       environment: dependabot-anywhere
       runs-on: ubuntu-24.04-arm
+      # As a JSON array, the form that self-hosted labels need.
+      control-runs-on: '["ubuntu-24.04-arm"]'
       branch-prefix: dependabot-anywhere-arm64
     secrets: inherit
