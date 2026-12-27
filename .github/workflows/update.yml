@@ -31,7 +31,7 @@ jobs:
 
   arm64:
     permissions: *permissions
-    uses: ExaDev/dependabot-anywhere/.github/workflows/update.yml@main
+    uses: ExaDev/dependabot-anywhere/.github/workflows/update.yml@v1
     with:
       client-id: Iv23lidXDl0btrmYJ4U7
       environment: dependabot-anywhere
