@@ -4,6 +4,6 @@
   "private": true,
   "description": "Pins an outdated dependency on purpose, so that every run has an update to propose",
   "dependencies": {
-    "is-odd": "2.0.0"
+    "is-odd": "3.0.1"
   }
 }
